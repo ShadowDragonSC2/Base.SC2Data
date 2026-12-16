@@ -309,14 +309,14 @@
 
 <CSound id="HERC_Grapple@Move" parent="Combat">
         <EditorCategories value="Race:Terran"/>
-        <AssetArray File="Assets\Sounds\HERC_Grapple@MoveIn01.wav" FacialGroup=""/>
+        <AssetArray File="Assets\Sounds\Herc_Grapple_MoveIn01.wav" FacialGroup=""/>
         <DupeDestroyCount value="5"/>
         <Pitch value="-2.000000,1.000000"/>
     </CSound>
 
 <CSound id="HERC_Grapple@Land" parent="Combat">
         <EditorCategories value="Race:Terran"/>
-        <AssetArray File="Assets\Sounds\HERC_Grapple@Land01.wav" FacialGroup=""/>
+        <AssetArray File="Assets\Sounds\Herc_Grapple_Land01.wav" FacialGroup=""/>
         <DupeDestroyCount value="5"/>
         <Pitch value="-2.000000,2.000000"/>
         <Volume value="-4.000000,-2.000000"/>
@@ -324,8 +324,8 @@
 
 <CSound id="HERC_Grapple@Shoot" parent="Combat">
         <EditorCategories value="Race:Terran"/>
-        <AssetArray File="Assets\Sounds\HERC_Grapple@Shoot01.wav" FacialGroup=""/>
-        <AssetArray File="Assets\Sounds\HERC_Grapple@Shoot02.wav" FacialGroup=""/>
+        <AssetArray File="Assets\Sounds\Herc_Grapple_Shoot01.wav" FacialGroup=""/>
+        <AssetArray File="Assets\Sounds\Herc_Grapple_Shoot02.wav" FacialGroup=""/>
         <DupeDestroyCount value="5"/>
         <Pitch value="-2.000000,1.000000"/>
         <Volume value="-4.000000,-2.000000"/>
@@ -333,7 +333,7 @@
 
 <CSound id="HERC_Grapple@Impact" parent="Combat">
         <EditorCategories value="Race:Terran"/>
-        <AssetArray File="Assets\Sounds\HERC_Grapple@Impact01.wav" FacialGroup=""/>
+        <AssetArray File="Assets\Sounds\Herc_Grapple_Impact01.wav" FacialGroup=""/>
         <DupeDestroyCount value="5"/>
         <Pitch value="-4.000000,0.000000"/>
         <Volume value="-4.000000,-2.000000"/>
