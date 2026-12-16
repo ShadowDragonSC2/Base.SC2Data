@@ -16,14 +16,14 @@
     -->
     <!-- ========== HERC Unit ========== -->
 
-<CButton id="HERC">        <DeathRevealRadius value="3"/>
-        <AlertIcon value="Assets\\Textures\\btn-unit-terran-herc.dds"/>
-
+<CButton id="HERC">
         <Icon value="Assets\Textures\btn-unit-terran-herc.dds"/>
-            <EditorCategories value="Race:Terran"/>
+        <AlertIcon value="Assets\Textures\btn-unit-terran-herc.dds"/>
+        <EditorCategories value="Race:Terran"/>
     </CButton>
 
 <CUnit id="HERC" parent="Generic_Unit_Ground" race="Terr">
+        <DeathRevealRadius value="3"/>
         <Mob value="Multiplayer"/>
         <FlagArray index="PreventDestroy" value="1"/>
         <FlagArray index="UseLineOfSight" value="1"/>
@@ -298,10 +298,10 @@
         <Volume value="-4.000000,-2.000000"/>
     </CSound>
 
-<CButton id="HERC_Grapple">        <AlertIcon value="Assets\\Textures\\btn-tips-terran-penetrator.dds"/>
-
+<CButton id="HERC_Grapple">
         <Icon value="Assets\Textures\btn-tips-terran-penetrator.dds"/>
-            <EditorCategories value="Race:Terran"/>
+        <AlertIcon value="Assets\Textures\btn-tips-terran-penetrator.dds"/>
+        <EditorCategories value="Race:Terran"/>
     </CButton>
 
 <CAbilEffectTarget id="HERC_Grapple">
