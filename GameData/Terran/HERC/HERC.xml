@@ -659,7 +659,7 @@
 
 <CActorAction id="HERC_Grapple@Attack" parent="GenericAttack" effectImpact="HERC_Grapple@ImpactDummy" effectLaunch="HERC_Grapple@LM">
         <LaunchAttachQuery Methods="Weapon 1"/>
-        <ImpactMap index="None" Model="HERC_Grapple@Hook"/>
+        <ImpactMap index="None" Model="GrappleWeapon"/>
         <ImpactModel value="HERC_Grapple@ImpactModel"/>
         <ImpactSite value="HERC_Grapple@GenericAttackImpactSite"/>
         <LaunchAssets Sound="HERC_Grapple@Shoot"/>
@@ -707,7 +707,7 @@
         <On Terms="ActorCreation" Send="Create HERC_Grapple@ImpactSound"/>
         <On Terms="ActorCreation" Send="Create HERC_Grapple@RetractSound"/>
         <On Terms="TimerExpired; TimerName HERC_Grapple@ImpactTimer" Send="Destroy"/>
-        <Model value="HERC_Grapple@Hook"/>
+        <Model value="GrappleWeapon"/>
     </CActorModel>
 
 <CActorSplat id="HERC_Grapple@CursorSplat" parent="TerranCursorSplat" abil="HERC_Grapple"/>
@@ -721,7 +721,7 @@
     </CActorSound>
 
 <CActorModel id="HERC_Grapple@StunEffect" parent="ModelAddition">
-        <Model value="HERC_Grapple@Stun"/>
+        <Model value="GrappleStun"/>
         <HostSiteOps Ops="SOpAttachOverhead"/>
         <On Terms="Behavior.HERC_Grapple@Stun.On" Send="Create"/>
         <On Terms="Behavior.HERC_Grapple@Stun.Off" Send="AnimBracketStop BSD"/>
