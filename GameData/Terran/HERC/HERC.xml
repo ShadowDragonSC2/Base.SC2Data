@@ -118,7 +118,8 @@
     </CUnit>
 
     <!-- Invisible/temporary destination unit used by Grapple. -->
-    <CUnit id="HERCPlacement" parent="Generic_Unit_Ground">
+    <CUnit id="HERCPlacement">
+        <DeathRevealRadius value="3"/>
         <ReviveType value="HERC"/>
         <Race value="Terr"/>
         <Mob value="Multiplayer"/>
@@ -139,9 +140,45 @@
         <StationaryTurningRate value="999.8437"/>
         <TurningRate value="999.8437"/>
         <Sight value="9"/>
+        <Food value="-3"/>
+        <CostCategory value="Army"/>
+        <CostResource index="Minerals" value="200"/>
+        <CostResource index="Vespene" value="100"/>
+        <AttackTargetPriority value="20"/>
+        <AbilArray Link="stop"/>
+        <AbilArray Link="attack"/>
+        <AbilArray Link="move"/>
+        <WeaponArray Link="HERCWeapon"/>
+        <CardLayouts>
+            <LayoutButtons Face="Move" Type="AbilCmd" AbilCmd="move,Move" Row="0" Column="0"/>
+            <LayoutButtons Face="Stop" Type="AbilCmd" AbilCmd="stop,Stop" Row="0" Column="1"/>
+            <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
+            <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
+            <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
+        </CardLayouts>
         <Radius value="0.6875"/>
         <InnerRadius value="0.5"/>
-        <EditorCategories value="ObjectType:Unit,ObjectFamily:Campaign"/>
+        <CargoSize value="2"/>
+        <ScoreMake value="250"/>
+        <ScoreKill value="250"/>
+        <ScoreResult value="BuildOrder"/>
+        <SubgroupPriority value="13"/>
+        <MinimapRadius value="0.6875"/>
+        <EditorCategories value="ObjectType:Unit,ObjectFamily:Melee"/>
+        <LeaderAlias value="HERC"/>
+        <HotkeyAlias value="HERC"/>
+        <SelectAlias value="HERC"/>
+        <SubgroupAlias value="HERC"/>
+        <GlossaryStrongArray value="SiegeTankSieged"/>
+        <GlossaryStrongArray value="Zergling"/>
+        <GlossaryStrongArray value="Disruptor"/>
+        <GlossaryWeakArray value="Thor"/>
+        <GlossaryWeakArray value="Ultralisk"/>
+        <GlossaryWeakArray value="Archon"/>
+        <HotkeyCategory value="Unit/Category/TerranUnits"/>
+        <KillDisplay value="Always"/>
+        <RankDisplay value="Always"/>
+        <AIEvaluateAlias value="HERC"/>
     </CUnit>
 
     <!-- Grapple's hook projectile is a gameplay missile, visually hidden. -->
