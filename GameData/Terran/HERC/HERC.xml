@@ -694,7 +694,7 @@
     </CUpgrade>
     <CUpgrade id="TerranInfantryArmorsLevel3">
         <EffectArray Operation="Set" Reference="Actor,HERC,LifeArmorIcon" Value="Assets\Textures\btn-upgrade-terran-infantryarmorlevel3.dds"/>
-        <EffectArray Reference="Unit,HERC,LifeArmor" value="1"/>
+        <EffectArray Reference="Unit,HERC,LifeArmor" Value="1"/>
         <EffectArray Reference="Unit,HERC,LifeArmorLevel" Value="1"/>
         <AffectedUnitArray value="HERC"/>
     </CUpgrade>
@@ -720,7 +720,7 @@
         <DataRecord Entry="Effect,HERCWeaponDamage"/>
         <DataRecord Entry="Actor,HERCAttack"/>
         <DataRecord Entry="Actor,HERCAttackLaunch"/>
-        <DataRecord Entry="Ability,Grapple"/>
+        <DataRecord Entry="Abil,Grapple"/>
         <DataRecord Entry="Actor,GrappleAttackRange"/>
         <DataRecord Entry="Actor,GrappleAttack"/>
         <DataRecord Entry="Actor,GrappleAttackMissile"/>
@@ -730,9 +730,14 @@
         <DataRecord Entry="Mover,HERCJump"/>
         <DataRecord Entry="Behavior,GrappleCreatePlaceholder"/>
         <DataRecord Entry="Behavior,GrappleCasterInMotion"/>
+        <DataRecord Entry="Behavior,GrapplePlaceholderMover"/>
+        <DataRecord Entry="Behavior,GrappleStun"/>
         <DataRecord Entry="Validator,HERCRooted"/>
         <DataRecord Entry="Validator,GrappleMinTriggerDistance"/>
         <DataRecord Entry="Validator,GrapplePlaceholderInRange"/>
+        <DataRecord Entry="Validator,HERCHasFungalGrowth"/>
+        <DataRecord Entry="Validator,HERCHasAbduct"/>
+        <DataRecord Entry="Validator,NoGrappleInMotion"/>
         <DataRecord Entry="Unit,HERCPlacement"/>
         <DataRecord Entry="Actor,HERCPlacement"/>
         <DataRecord Entry="Unit,GrappleWeapon"/>
@@ -764,6 +769,16 @@
         <DataRecord Entry="Effect,GrappleCreatePlaceholderRemove"/>
         <DataRecord Entry="Effect,GrappleCasterInMotionApplyBehavior"/>
         <DataRecord Entry="Effect,GrappleCasterInMotionRemoveBehavior"/>
+        <DataRecord Entry="Effect,GrapplePlaceholderMoverAB"/>
+        <DataRecord Entry="Effect,GrapplePlaceholderMoverRB"/>
+        <DataRecord Entry="Effect,GrapplePlaceholderIssueMove"/>
+        <DataRecord Entry="Effect,GrapplePlaceholderIssueStop"/>
+        <DataRecord Entry="Effect,GrappleKnockbackSearch"/>
+        <DataRecord Entry="Effect,GrappleStunSearch"/>
+        <DataRecord Entry="Effect,GrappleStunAB"/>
+        <DataRecord Entry="Effect,GrappleUnitKnockbackBy5"/>
+        <DataRecord Entry="Effect,GrappleUnitKnockbackBy5CreatePHSet"/>
+        <DataRecord Entry="Effect,GrappleUnitKnockbackBy5PHLM"/>
         <DataRecord Entry="Behavior,GrappleCreatePlaceholder"/>
         <DataRecord Entry="Behavior,GrappleCasterInMotion"/>
         <DataRecord Entry="Validator,HERCRooted"/>
