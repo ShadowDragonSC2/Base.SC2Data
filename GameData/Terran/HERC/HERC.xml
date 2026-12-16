@@ -16,7 +16,9 @@
     -->
     <!-- ========== HERC Unit ========== -->
 
-<CButton id="HERC">
+<CButton id="HERC">        <DeathRevealRadius value="3"/>
+        <AlertIcon value="Assets\\Textures\\btn-unit-terran-herc.dds"/>
+
         <Icon value="Assets\Textures\btn-unit-terran-herc.dds"/>
             <EditorCategories value="Race:Terran"/>
     </CButton>
@@ -296,7 +298,8 @@
         <Volume value="-4.000000,-2.000000"/>
     </CSound>
 
-<CButton id="HERC_Grapple">
+<CButton id="HERC_Grapple">        <AlertIcon value="Assets\\Textures\\btn-tips-terran-penetrator.dds"/>
+
         <Icon value="Assets\Textures\btn-tips-terran-penetrator.dds"/>
             <EditorCategories value="Race:Terran"/>
     </CButton>
