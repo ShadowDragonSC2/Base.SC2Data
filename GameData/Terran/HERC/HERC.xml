@@ -1,0 +1,774 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Catalog>
+    <!--
+        HERC — Legacy of the Void multiplayer prototype.
+
+        The implementation is ported from void.sc2mod and intentionally keeps
+        the original catalog IDs so that effect, actor, validator and mover
+        links retain their source-game semantics.
+
+        Requires: Unit:Generic_Unit_Ground[base.xml]
+        Requires: Unit:MISSILE[base.xml]
+        Requires: Unit:MISSILE_INVULNERABLE[base.xml]
+        Requires: Actor:GenericUnitStandard[base.xml]
+        Requires: Actor:GenericAttack[base.xml]
+        Requires: Actor:GenericAttackMissile[base.xml]
+        Requires: Actor:GenericAttackBeam[base.xml]
+        Requires: Actor:RangeAbil[base.xml]
+        Requires: Actor:SoundOneShot[base.xml]
+        Requires: Actor:ModelAnimationStyleOneShot[base.xml]
+        Requires: Actor:ModelAddition[base.xml]
+        Requires: Actor:GenericAttackImpactModel[base.xml]
+        Requires: Actor:TerranCursorSplat[terran.xml]
+        Requires: Effect:DU_WEAP_MISSILE[base.xml]
+        Requires: Effect:SuicideRemove[base.xml]
+        Requires: Effect:PrecursorUnitKnockbackAB[base.xml]
+        Requires: Effect:UnitKnockbackBy5AB[base.xml]
+        Requires: Effect:UnitKnockbackBy5ImpactCP[base.xml]
+        Requires: Behavior:FungalGrowthMovement[void.sc2mod]
+        Requires: Validator:IsColossus[base.xml]
+        Requires: Validator:IsHiddenSelf[base.xml]
+        Requires: Validator:NotSiegedTank[base.xml]
+        Requires: Mover:MissileDefault[base.xml]
+        Requires: Sound:Combat[base.xml]
+        Requires: Sound:Ghost_Explode[terran.xml]
+        Requires: Model:Invisible[base.xml]
+        Requires: Model:Unit[base.xml]
+        Requires: Model:UnitDeath[base.xml]
+        Requires: Model:Portrait[base.xml]
+        Requires: Model:MissileFX[base.xml]
+        Requires: Model:ImpactFX[base.xml]
+        Requires: Model:LaunchFX[base.xml]
+        Requires: Upgrade:TerranInfantryWeaponsLevel1[terran.xml]
+        Requires: Upgrade:TerranInfantryWeaponsLevel2[terran.xml]
+        Requires: Upgrade:TerranInfantryWeaponsLevel3[terran.xml]
+        Requires: Upgrade:TerranInfantryArmorsLevel1[terran.xml]
+        Requires: Upgrade:TerranInfantryArmorsLevel2[terran.xml]
+        Requires: Upgrade:TerranInfantryArmorsLevel3[terran.xml]
+
+        Note: the source catalog contains several disabled/legacy Grapple branches.
+        They are retained below as data, but are not enabled in the active effect chain.
+    -->
+
+    <!-- ================================================================== -->
+    <!-- HERC: unit, presentation and base-game interactions                 -->
+    <!-- ================================================================== -->
+
+    <CButton id="HERC">
+        <Icon value="Assets\Textures\btn-unit-terran-herc.dds"/>
+    </CButton>
+
+    <CUnit id="HERC" parent="Generic_Unit_Ground">
+        <Race value="Terr"/>
+        <Mob value="Multiplayer"/>
+        <FlagArray index="PreventDestroy" value="1"/>
+        <FlagArray index="UseLineOfSight" value="1"/>
+        <FlagArray index="ArmySelect" value="1"/>
+        <PlaneArray index="Ground" value="1"/>
+        <Collide index="Ground" value="1"/>
+        <Collide index="ForceField" value="1"/>
+        <Collide index="Small" value="1"/>
+        <Attributes index="Armored" value="1"/>
+        <Attributes index="Biological" value="1"/>
+        <LifeStart value="80"/>
+        <LifeMax value="80"/>
+        <LifeArmor value="1"/>
+        <LifeArmorName value="Unit/LifeArmorName/TerranInfantryArmor"/>
+        <Speed value="2.25"/>
+        <Acceleration value="1000"/>
+        <LateralAcceleration value="46.0625"/>
+        <StationaryTurningRate value="999.8437"/>
+        <TurningRate value="999.8437"/>
+        <Sight value="9"/>
+        <Food value="-3"/>
+        <CostCategory value="Army"/>
+        <CostResource index="Minerals" value="200"/>
+        <CostResource index="Vespene" value="100"/>
+        <AttackTargetPriority value="20"/>
+        <AbilArray Link="stop"/>
+        <AbilArray Link="attack"/>
+        <AbilArray Link="move"/>
+        <AbilArray Link="Grapple"/>
+        <WeaponArray Link="HERCWeapon"/>
+        <CardLayouts>
+            <LayoutButtons Face="Move" Type="AbilCmd" AbilCmd="move,Move" Row="0" Column="0"/>
+            <LayoutButtons Face="Stop" Type="AbilCmd" AbilCmd="stop,Stop" Row="0" Column="1"/>
+            <LayoutButtons Face="MoveHoldPosition" Type="AbilCmd" AbilCmd="move,HoldPos" Row="0" Column="2"/>
+            <LayoutButtons Face="MovePatrol" Type="AbilCmd" AbilCmd="move,Patrol" Row="0" Column="3"/>
+            <LayoutButtons Face="Attack" Type="AbilCmd" AbilCmd="attack,Execute" Row="0" Column="4"/>
+            <LayoutButtons Face="Grapple" Type="AbilCmd" AbilCmd="Grapple,Execute" Row="2" Column="0"/>
+        </CardLayouts>
+        <Radius value="0.6875"/>
+        <InnerRadius value="0.5"/>
+        <CargoSize value="2"/>
+        <ScoreMake value="250"/>
+        <ScoreKill value="250"/>
+        <ScoreResult value="BuildOrder"/>
+        <SubgroupPriority value="13"/>
+        <MinimapRadius value="0.6875"/>
+        <EditorCategories value="ObjectType:Unit,ObjectFamily:Melee"/>
+        <GlossaryStrongArray value="SiegeTankSieged"/>
+        <GlossaryStrongArray value="Zergling"/>
+        <GlossaryStrongArray value="Disruptor"/>
+        <GlossaryWeakArray value="Thor"/>
+        <GlossaryWeakArray value="Ultralisk"/>
+        <GlossaryWeakArray value="Archon"/>
+        <KillDisplay value="Always"/>
+        <RankDisplay value="Always"/>
+    </CUnit>
+
+    <!-- Invisible/temporary destination unit used by Grapple. -->
+    <CUnit id="HERCPlacement" parent="Generic_Unit_Ground">
+        <ReviveType value="HERC"/>
+        <Race value="Terr"/>
+        <Mob value="Multiplayer"/>
+        <FlagArray index="PreventDestroy" value="1"/>
+        <FlagArray index="UseLineOfSight" value="1"/>
+        <FlagArray index="ArmySelect" value="1"/>
+        <EditorFlags index="NoPlacement" value="1"/>
+        <PlaneArray index="Ground" value="1"/>
+        <Attributes index="Armored" value="1"/>
+        <Attributes index="Biological" value="1"/>
+        <LifeStart value="80"/>
+        <LifeMax value="80"/>
+        <LifeArmor value="1"/>
+        <LifeArmorName value="Unit/LifeArmorName/TerranInfantryArmor"/>
+        <Speed value="2.25"/>
+        <Acceleration value="1000"/>
+        <LateralAcceleration value="46.0625"/>
+        <StationaryTurningRate value="999.8437"/>
+        <TurningRate value="999.8437"/>
+        <Sight value="9"/>
+        <Radius value="0.6875"/>
+        <InnerRadius value="0.5"/>
+        <EditorCategories value="ObjectType:Unit,ObjectFamily:Campaign"/>
+    </CUnit>
+
+    <!-- Grapple's hook projectile is a gameplay missile, visually hidden. -->
+    <CUnit id="GrappleWeapon" parent="MISSILE_INVULNERABLE">
+        <Race value="Terr"/>
+        <EditorCategories value="ObjectFamily:Melee,ObjectType:Projectile"/>
+    </CUnit>
+
+    <CActorUnit id="HERC" parent="GenericUnitStandard" unitName="HERC">
+        <Macros value="UnloadDropAnim"/>
+        <Macros value="PhysicsDeathsSwarmGround"/>
+        <Macros value="PhysicsDeathsVoidGround"/>
+        <On Terms="UnitHeightUpdate.*.Land" Send="Create Marauder_Land"/>
+        <On Terms="Abil.Grapple.SourceCastStart" Send="AnimBracketStart Work Stand,Work,Start Stand,Work Stand,Work,End"/>
+        <On Terms="Effect.GrappleLaunchCasterImpact.Start" Send="AnimBracketStop Work"/>
+        <On Terms="Effect.GrappleCreatePlaceholderRemove.Start" Send="AnimBracketStop Work"/>
+        <ModelFlags index="OutlineEmitter" value="1"/>
+        <DeathArray index="Normal" ModelLink="HERCDeath" SoundLink="Ghost_Explode"/>
+        <DeathActorModel value="UnitDeathModelWithDeathMotionGround"/>
+        <PortraitModel value="HercPortrait"/>
+        <TerrainSquibs>
+            <MovementDistance value="0.150000,0.150000"/>
+            <IdlePeriod value="0.100000,0.250000"/>
+            <RangeUp value="0.400000"/>
+            <RangeDown value="0.400000"/>
+            <AttachQuery Methods="AMFilterCenter"/>
+            <Visuals TerrainPhysicsMaterial="Water" ActorModel="TerrainSquibHarnessContinuous" ModelLink="WaterRippleSmall"/>
+        </TerrainSquibs>
+        <WalkAnimMoveSpeed value="2.25"/>
+        <BarOffset value="55"/>
+        <BarWidth value="55"/>
+        <GroupIcon>
+            <Image value="Assets\Textures\wireframe-terran-herc.dds"/>
+        </GroupIcon>
+        <LifeArmorIcon value="Assets\Textures\btn-upgrade-terran-infantryarmorlevel0.dds"/>
+        <SoundArray index="Ready" value="Jumper_Ready"/>
+        <SoundArray index="Help" value="Jumper_Help"/>
+        <SoundArray index="What" value="Jumper_What"/>
+        <SoundArray index="Yes" value="Jumper_Yes"/>
+        <SoundArray index="Attack" value="Jumper_Attack"/>
+        <SoundArray index="Pissed" value="Jumper_Pissed"/>
+        <UnitIcon value="Assets\Textures\btn-unit-terran-herc.dds"/>
+        <Wireframe>
+            <Image value="Assets\Textures\wireframe-terran-herc.dds"/>
+        </Wireframe>
+        <Aliases value="_UnitMedium"/>
+    </CActorUnit>
+
+    <CActorUnit id="HERCPlacement" parent="GenericUnitStandard" unitName="HERCPlacement">
+        <Model value="HERC"/>
+        <StatusBarFlags index="Shields" value="0"/>
+        <StatusBarFlags index="Life" value="0"/>
+        <StatusBarFlags index="Energy" value="0"/>
+        <StatusBarFlags index="Cargo" value="0"/>
+        <StatusBarFlags index="Progress" value="0"/>
+        <StatusBarFlags index="Duration" value="0"/>
+        <StatusBarFlags index="Magazine" value="0"/>
+        <Aliases value="_UnitMedium"/>
+    </CActorUnit>
+
+    <CModel id="HERC" parent="Unit">
+        <Model value="Assets\Units\Terran\HERC\HERC.m3"/>
+        <Occlusion value="Show"/>
+        <PlanetPanelCamera value="Star2CameraHigh04"/>
+        <Radius value="0.600000"/>
+        <SelectionRadius value="0.600000"/>
+        <ShadowRadius value="0.600000"/>
+        <SquibTypeDefault value="Flesh"/>
+        <UnitGlossaryCamera value="Star2CameraHigh04"/>
+    </CModel>
+    <CModel id="HERCDeath" parent="UnitDeath">
+        <Model value="Assets\Units\Terran\HERC_Death\HERC_Death.m3"/>
+        <LowQualityModel value="TerranSmallUnitDeathLow"/>
+        <Occlusion value="Show"/>
+    </CModel>
+    <CModel id="HercPortrait" parent="Portrait">
+        <Model value="Assets\Portraits\Terran\HercEx2_Portrait\HercEx2_Portrait.m3"/>
+        <EditorCategories value="Race:Terran"/>
+    </CModel>
+
+    <CSound id="Herc_Grapple_Move" parent="Combat">
+        <EditorCategories value="Race:Terran"/>
+        <AssetArray File="Assets\Sounds\Herc_Grapple_MoveIn01.wav" FacialGroup=""/>
+        <DupeDestroyCount value="5"/>
+        <Pitch value="-2.000000,1.000000"/>
+    </CSound>
+    <CSound id="Herc_Grapple_Land" parent="Combat">
+        <EditorCategories value="Race:Terran"/>
+        <AssetArray File="Assets\Sounds\Herc_Grapple_Land01.wav" FacialGroup=""/>
+        <DupeDestroyCount value="5"/>
+        <Pitch value="-2.000000,2.000000"/>
+        <Volume value="-4.000000,-2.000000"/>
+    </CSound>
+    <CSound id="Herc_Grapple_Shoot" parent="Combat">
+        <EditorCategories value="Race:Terran"/>
+        <AssetArray File="Assets\Sounds\Herc_Grapple_Shoot01.wav" FacialGroup=""/>
+        <AssetArray File="Assets\Sounds\Herc_Grapple_Shoot02.wav" FacialGroup=""/>
+        <DupeDestroyCount value="5"/>
+        <Pitch value="-2.000000,1.000000"/>
+        <Volume value="-4.000000,-2.000000"/>
+    </CSound>
+    <CSound id="Herc_Grapple_Impact" parent="Combat">
+        <EditorCategories value="Race:Terran"/>
+        <AssetArray File="Assets\Sounds\Herc_Grapple_Impact01.wav" FacialGroup=""/>
+        <DupeDestroyCount value="5"/>
+        <Pitch value="-4.000000,0.000000"/>
+        <Volume value="-4.000000,-2.000000"/>
+    </CSound>
+    <CSound id="Herc_AttackLaunch" parent="Combat">
+        <EditorCategories value="Race:Terran"/>
+        <AssetArray File="Assets\Sounds\Herc_Gun_Fire01.wav" FacialGroup=""/>
+        <AssetArray File="Assets\Sounds\Herc_Gun_Fire02.wav" FacialGroup=""/>
+        <AssetArray File="Assets\Sounds\Herc_Gun_Fire03.wav" FacialGroup=""/>
+        <DupeDestroyCount value="5"/>
+        <Pitch value="-2.000000,1.000000"/>
+        <Volume value="-10.000000,-9.000000"/>
+    </CSound>
+
+    <!-- ================================================================== -->
+    <!-- Weapon                                                              -->
+    <!-- ================================================================== -->
+
+    <CWeaponLegacy id="HERCWeapon">
+        <EditorCategories value="Race:Terran"/>
+        <Icon value="Assets\Textures\btn-upgrade-terran-infantryweaponslevel0.dds"/>
+        <DisplayEffect value="HERCWeaponDamage"/>
+        <TargetFilters value="Ground,Visible;Missile,Stasis,Dead,Hidden,Invulnerable"/>
+        <Range value="6"/>
+        <Period value="1.5"/>
+        <DamagePoint value="0.2"/>
+        <Effect value="HERCWeaponDamage"/>
+    </CWeaponLegacy>
+    <CEffectDamage id="HERCWeaponDamage" parent="DU_WEAP_MISSILE">
+        <KindSplash value="Splash"/>
+        <Amount value="20"/>
+        <AreaArray Arc="39.9792" Radius="2.1" Fraction="1"/>
+        <ExcludeArray Value="Target"/>
+        <SearchFilters value="Ground;Player,Ally,Neutral,Stasis,Dead,Hidden,Invulnerable"/>
+        <SearchFlags index="CenterAtLaunch" value="1"/>
+        <SearchFlags index="OffsetByUnitRadius" value="0"/>
+    </CEffectDamage>
+    <CActorAction id="HERCAttack" parent="GenericAttack" effectAttack="HERCWeaponDamage">
+        <LaunchAssets Sound="Herc_AttackLaunch"/>
+        <LaunchModel value="HERCAttackLaunch"/>
+        <ContainerAssets Model="HERCAttackLaunch" Sound="Herc_AttackLaunch"/>
+        <ImpactMap index="None" Model="GhostAttackImpact" Sound="Ghost_AttackImpact"/>
+    </CActorAction>
+    <CActorModel id="HERCAttackLaunch" parent="ModelAnimationStyleOneShot"/>
+
+    <!-- ================================================================== -->
+    <!-- Grapple: ability and effect chain                                   -->
+    <!-- ================================================================== -->
+
+    <CButton id="Grapple">
+        <Icon value="Assets\Textures\btn-tips-terran-penetrator.dds"/>
+    </CButton>
+
+    <CAbilEffectTarget id="Grapple">
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Effect index="0" value="GrappleCreatePlaceholder"/>
+        <Flags index="AllowMovement" value="1"/>
+        <Cost>
+            <Cooldown TimeUse="10"/>
+        </Cost>
+        <Range value="9"/>
+        <CmdButtonArray index="Execute" DefaultButtonFace="Grapple"/>
+        <CursorEffect value="GrappleKnockbackSearch"/>
+    </CAbilEffectTarget>
+
+    <CEffectSwitch id="GrappleCreatePlaceholderSwitch">
+        <CaseArray Validator="IsColossus" Effect="GrappleCreatePlaceholderColossus"/>
+        <CaseDefault value="GrappleCreatePlaceholder"/>
+    </CEffectSwitch>
+    <CEffectCreateUnit id="GrappleCreatePlaceholder">
+        <CreateFlags index="Precursor" value="1"/>
+        <CreateFlags index="ProvideFood" value="0"/>
+        <CreateFlags index="TechComplete" value="0"/>
+        <CreateFlags index="UseFood" value="0"/>
+        <SpawnRange value="1.5"/>
+        <SpawnEffect value="GrappleCreatePlaceholderSet"/>
+        <ValidatorArray value="GrappleMinTriggerDistance"/>
+        <WhichLocation Value="TargetPoint"/>
+        <SpawnUnit value="HERCPlacement"/>
+    </CEffectCreateUnit>
+    <CEffectCreateUnit id="GrappleCreatePlaceholderColossus">
+        <CreateFlags index="Birth" value="0"/>
+        <CreateFlags index="DropOff" value="0"/>
+        <CreateFlags index="OffsetByRadius" value="0"/>
+        <CreateFlags index="PlacementIgnoreBlockers" value="1"/>
+        <CreateFlags index="PlacementOriginSideOfFootprints" value="1"/>
+        <CreateFlags index="ProvideFood" value="0"/>
+        <CreateFlags index="SetFacing" value="1"/>
+        <CreateFlags index="TechComplete" value="0"/>
+        <CreateFlags index="UseFood" value="0"/>
+        <SpawnRange value="1.5"/>
+        <SpawnEffect value="GrappleCreatePlaceholderSet"/>
+        <ValidatorArray value="GrappleMinTriggerDistance"/>
+    </CEffectCreateUnit>
+    <CEffectSet id="GrappleCreatePlaceholderSet">
+        <EffectArray value="GrappleCreatePlaceholderAB"/>
+        <EffectArray value="GrappleLaunchCasterSwitch"/>
+    </CEffectSet>
+    <CEffectApplyBehavior id="GrappleCreatePlaceholderAB">
+        <Behavior value="GrappleCreatePlaceholder"/>
+    </CEffectApplyBehavior>
+
+    <CEffectLaunchMissile id="GrappleLM">
+        <EditorCategories value="Race:Terran"/>
+        <ImpactEffect value="GrappleImpactSet"/>
+        <AmmoUnit value="GrappleWeapon"/>
+        <Movers Link="MissileDefault"/>
+    </CEffectLaunchMissile>
+    <CEffectSet id="GrappleImpactSet">
+        <EditorCategories value="Race:Terran"/>
+        <EffectArray value="GrappleLaunchCasterSwitch"/>
+        <EffectArray value="GrappleImpactDummy"/>
+    </CEffectSet>
+    <CEffectModifyUnit id="GrappleImpactDummy">
+        <EditorCategories value="Race:Terran"/>
+    </CEffectModifyUnit>
+
+    <CEffectSwitch id="GrappleLaunchCasterSwitch">
+        <CaseArray Validator="HERCRooted" Effect="GrappleCreatePlaceholderRemove"/>
+        <CaseDefault value="GrappleLaunchCaster"/>
+    </CEffectSwitch>
+    <CEffectLaunchMissile id="GrappleLaunchCaster">
+        <EditorCategories value="Race:Terran"/>
+        <ImpactLocation Effect="GrappleCreatePlaceholder" Value="TargetPoint"/>
+        <Movers Link="HERCJump"/>
+        <DeathType value="Unknown"/>
+        <LaunchEffect value="GrappleCasterInMotionApplyBehavior"/>
+        <FinishEffect value="GrappleLaunchCasterImpactSet"/>
+        <LaunchLocation Effect="GrappleLaunchCasterSwitch" Value="CasterUnit"/>
+    </CEffectLaunchMissile>
+    <CEffectModifyUnit id="GrappleLaunchCasterImpact">
+        <EditorCategories value="Race:Terran"/>
+    </CEffectModifyUnit>
+    <CEffectSet id="GrappleLaunchCasterImpactSet">
+        <EditorCategories value="Race:Terran"/>
+        <EffectArray value="GrappleCreatePlaceholderRemove"/>
+        <EffectArray value="GrappleCasterInMotionRemoveBehavior"/>
+        <!-- Disabled in the source void.sc2mod implementation:
+        <EffectArray value="GrappleKnockbackSearch"/>
+        <EffectArray value="GrappleStunSearch"/>
+        -->
+    </CEffectSet>
+
+    <CEffectApplyBehavior id="GrappleCasterInMotionApplyBehavior">
+        <Behavior value="GrappleCasterInMotion"/>
+        <WhichUnit Value="Caster"/>
+    </CEffectApplyBehavior>
+    <CEffectRemoveBehavior id="GrappleCasterInMotionRemoveBehavior">
+        <WhichUnit Value="Caster"/>
+        <BehaviorLink value="GrappleCasterInMotion"/>
+    </CEffectRemoveBehavior>
+    <CEffectDamage id="GrappleCreatePlaceholderRemove">
+        <ImpactLocation Effect="GrappleCreatePlaceholderSet" Value="OriginUnit"/>
+        <Flags index="Kill" value="1"/>
+        <Death value="Remove"/>
+    </CEffectDamage>
+
+    <!-- Optional legacy knockback/stun branch retained from void.sc2mod. -->
+    <CEffectEnumArea id="GrappleStunSearch">
+        <SearchFilters value="Ground;Self,Player,Ally,Massive,Structure,Missile,Stasis,Dead,Hidden,Invulnerable"/>
+        <AreaArray Radius="2" Effect="GrappleStunAB"/>
+    </CEffectEnumArea>
+    <CEffectApplyBehavior id="GrappleStunAB">
+        <EditorCategories value="Race:Terran"/>
+        <Behavior value="GrappleStun"/>
+    </CEffectApplyBehavior>
+    <CEffectEnumArea id="GrappleKnockbackSearch">
+        <SearchFilters value="Ground;Self,Player,Ally,Massive,Structure,Missile,Stasis,Dead,Hidden,Invulnerable"/>
+        <AreaArray Radius="2" Effect="GrappleUnitKnockbackBy5"/>
+    </CEffectEnumArea>
+    <CEffectCreateUnit id="GrappleUnitKnockbackBy5">
+        <EditorCategories value="Race:Terran"/>
+        <CreateFlags index="Birth" value="0"/>
+        <CreateFlags index="DropOff" value="0"/>
+        <CreateFlags index="PlacementIgnoreBlockers" value="1"/>
+        <CreateFlags index="Precursor" value="1"/>
+        <CreateFlags index="ProvideFood" value="0"/>
+        <CreateFlags index="TechComplete" value="0"/>
+        <CreateFlags index="UseFood" value="0"/>
+        <CreateFlags index="NormalizeSpawnOffset" value="0"/>
+        <SpawnOffset value="0,5"/>
+        <SpawnRange value="6"/>
+        <SpawnEffect value="GrappleUnitKnockbackBy5CreatePHSet"/>
+        <SpawnOwner Value="Source"/>
+        <TypeFallbackUnit Value="Target"/>
+        <ValidatorArray value="NotSiegedTank"/>
+    </CEffectCreateUnit>
+    <CEffectSet id="GrappleUnitKnockbackBy5CreatePHSet">
+        <EffectArray value="PrecursorUnitKnockbackAB"/>
+        <EffectArray value="UnitKnockbackBy5AB"/>
+        <EffectArray value="GrappleUnitKnockbackBy5PHLM"/>
+    </CEffectSet>
+    <CEffectLaunchMissile id="GrappleUnitKnockbackBy5PHLM">
+        <LaunchLocation Effect="GrappleUnitKnockbackBy5" Value="TargetUnit"/>
+        <ImpactEffect value="UnitKnockbackBy5ImpactCP"/>
+        <Flags index="2D" value="1"/>
+        <Movers Link="GrappleUnitKnockbackMover5"/>
+        <DeathType value="Unknown"/>
+    </CEffectLaunchMissile>
+
+    <!-- ================================================================== -->
+    <!-- Behaviors and validators                                            -->
+    <!-- ================================================================== -->
+
+    <CBehaviorBuff id="GrappleCreatePlaceholder">
+        <Duration value="2"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification SightMaximum="3" MoveSpeedBonus="3">
+            <StateFlags index="Invulnerable" value="1"/>
+            <StateFlags index="SuppressAttack" value="1"/>
+            <StateFlags index="SuppressCollision" value="1"/>
+            <StateFlags index="NoDraw" value="1"/>
+            <StateFlags index="Uncommandable" value="1"/>
+            <StateFlags index="Unselectable" value="1"/>
+            <StateFlags index="Unstoppable" value="1"/>
+            <StateFlags index="Untargetable" value="1"/>
+            <WeaponDisableArray value="HERCWeapon"/>
+        </Modification>
+        <ExpireEffect value="SuicideRemove"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="GrappleCasterInMotion">
+        <Duration value="2"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <Modification>
+            <StateFlags index="SuppressPassenger" value="1"/>
+            <BehaviorLinkDisableArray value="FungalGrowthMovement"/>
+        </Modification>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="GrapplePlaceholderMover">
+        <Duration value="2"/>
+        <InfoFlags index="Hidden" value="1"/>
+        <FinalEffect value="GrapplePlaceholderIssueStop"/>
+        <Period value="0.0625"/>
+        <PeriodicEffect value="GrapplePlaceholderIssueMove"/>
+        <RemoveValidatorArray value="GrapplePlaceholderInRange"/>
+    </CBehaviorBuff>
+    <CBehaviorBuff id="GrappleStun">
+        <InfoFlags index="Hidden" value="1"/>
+        <EditorCategories value="Race:Terran,AbilityorEffectType:Units"/>
+        <Duration value="1"/>
+        <Modification>
+            <StateFlags index="Stun" value="1"/>
+        </Modification>
+        <BehaviorCategories index="Stun" value="1"/>
+    </CBehaviorBuff>
+
+    <CEffectApplyBehavior id="GrapplePlaceholderMoverAB">
+        <Behavior value="GrapplePlaceholderMover"/>
+    </CEffectApplyBehavior>
+    <CEffectRemoveBehavior id="GrapplePlaceholderMoverRB">
+        <BehaviorLink value="GrapplePlaceholderMover"/>
+    </CEffectRemoveBehavior>
+    <CEffectIssueOrder id="GrapplePlaceholderIssueMove">
+        <Abil value="move"/>
+        <Target Effect="GrappleCreatePlaceholderSwitch" Value="TargetUnit"/>
+    </CEffectIssueOrder>
+    <CEffectIssueOrder id="GrapplePlaceholderIssueStop">
+        <Abil value="stop"/>
+    </CEffectIssueOrder>
+
+    <CValidatorLocationCompareRange id="GrappleMinTriggerDistance">
+        <WhichLocation Effect="GrappleCreatePlaceholder"/>
+        <Compare value="GT"/>
+        <Range value="1"/>
+        <Value Value="SourceUnit"/>
+        <ResultFailed value="TargetIsTooClose"/>
+    </CValidatorLocationCompareRange>
+    <CValidatorCombine id="HERCRooted">
+        <CombineArray value="HERCHasFungalGrowth"/>
+        <CombineArray value="HERCHasAbduct"/>
+        <CombineArray value="IsHiddenSelf"/>
+    </CValidatorCombine>
+    <CValidatorUnitCompareBehaviorCount id="HERCHasFungalGrowth">
+        <WhichUnit Value="Caster"/>
+        <Compare value="GE"/>
+        <Value value="1"/>
+        <Behavior value="FungalGrowth"/>
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorUnitCompareBehaviorCount id="HERCHasAbduct">
+        <WhichUnit Value="Caster"/>
+        <Compare value="GE"/>
+        <Value value="1"/>
+        <Behavior value="Yoink"/>
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorUnitCompareBehaviorCount id="NoGrappleInMotion">
+        <Behavior value="GrappleCasterInMotion"/>
+    </CValidatorUnitCompareBehaviorCount>
+    <CValidatorLocationCompareRange id="GrapplePlaceholderInRange">
+        <ResultFailed value="TargetIsOutOfRange"/>
+        <WhichLocation Effect="GrappleCreatePlaceholderSwitch" Value="TargetUnit"/>
+        <Compare value="LT"/>
+        <Range value="2"/>
+        <Pathing value="1"/>
+        <Value Effect="GrapplePlaceholderMoverAB" Value="TargetUnit"/>
+    </CValidatorLocationCompareRange>
+
+    <!-- ================================================================== -->
+    <!-- Movers                                                              -->
+    <!-- ================================================================== -->
+
+    <CMoverMissile id="HERCJump">
+        <MotionPhases>
+            <Driver value="Guidance"/>
+            <Acceleration value="3200"/>
+            <MaxSpeed value="30"/>
+            <ClearanceAcceleration value="1000"/>
+            <Outro value="-1"/>
+            <ThrowBandYaw value="-360,-360,-360,-360"/>
+            <ThrowBandPitch value="-360,-360,-360,-360"/>
+            <YawPitchRoll value="719.2968"/>
+        </MotionPhases>
+    </CMoverMissile>
+    <CMoverMissile id="GrappleLaunchCaster">
+        <Flags index="IgnoreMovementSuppression" value="1"/>
+        <MotionPhases>
+            <Driver value="Ballistic"/>
+            <Acceleration value="-1"/>
+            <Gravity value="10"/>
+            <RotationActorType value="Upright"/>
+            <YawPitchRoll value="MAX"/>
+            <FlightTime value="0.75"/>
+        </MotionPhases>
+        <RotationIgnoredByUnit value="1"/>
+        <PathMode value="Flying"/>
+    </CMoverMissile>
+    <CMoverMissile id="GrappleUnitKnockbackMover5">
+        <Flags index="IgnoreMovementSuppression" value="1"/>
+        <MotionPhases>
+            <Driver value="Ballistic"/>
+            <Acceleration value="-1"/>
+            <Gravity value="20"/>
+            <RotationActorType value="Upright"/>
+            <YawPitchRoll value="MAX"/>
+            <FlightTime value="0.5"/>
+        </MotionPhases>
+        <RotationIgnoredByUnit value="1"/>
+        <PathMode value="Flying"/>
+    </CMoverMissile>
+
+    <!-- ================================================================== -->
+    <!-- Grapple actors and visual events                                    -->
+    <!-- ================================================================== -->
+
+    <CActorRange id="GrappleAttackRange" parent="RangeAbil" abil="Grapple">
+        <Icon value="Assets\Textures\RadarIcon2.dds"/>
+    </CActorRange>
+    <CActorAction id="GrappleAttack" parent="GenericAttack" effectImpact="GrappleImpactDummy" effectLaunch="GrappleLM">
+        <LaunchAttachQuery Methods="Weapon 1"/>
+        <ImpactMap index="None" Model="GrappleWeapon"/>
+        <ImpactModel value="GrappleImpactModel"/>
+        <ImpactSite value="GrappleGenericAttackImpactSite"/>
+        <LaunchAssets Sound="Herc_Grapple_Shoot"/>
+        <AcquisitionYawHalfArc value="7.500000"/>
+        <AcquisitionPitchHalfArc value="15.000000"/>
+        <AccuracyHalfArc value="10.000000"/>
+        <On Terms="ActorCreation" Send="Create GrappleBeam"/>
+        <On Terms="Signal.*.GrappleImpactModelCreated" Send="RefSetFromMsg ::actor.GrappleImpactActor ::Sender"/>
+        <On Terms="Signal.*.GrappleImpactModelCreated" Target="GrappleBeam" Send="RefSet ::actor.GrappleImpactActorB ::actor.GrappleImpactActor"/>
+        <On Terms="Signal.*.GrappleImpactModelCreated" Target="GrappleBeam" Send="Signal GrappleImpactModelCreatedB"/>
+        <ActionFlags index="IgnoresShields" value="1"/>
+        <ShieldFlashType value="None"/>
+    </CActorAction>
+    <CActorMissile id="GrappleAttackMissile" parent="GenericAttackMissile" unitName="GrappleWeapon">
+        <Model value="Invisible"/>
+    </CActorMissile>
+    <CActorSite id="GrappleGenericAttackImpactSite">
+        <HostSiteOps HoldRotation="1"/>
+    </CActorSite>
+    <CActorSite id="GrappleImpactHoldingSite"/>
+    <CActorBeamSimple id="GrappleBeam" parent="GenericAttackBeam">
+        <Aliases value="_GrappleBeam"/>
+        <Host Subject="_Selectable"/>
+        <Inherits index="CloakEffect" value="1"/>
+        <Inherits index="Visibility" value="1"/>
+        <HostLaunchSiteOps Ops="SOpAttachWeapon01"/>
+        <HostLaunch Subject="_Selectable" Actor="Find"/>
+        <HostImpact Subject="_Missile" Actor="Find"/>
+        <HostImpactSiteOps Ops="SOpAttachCenter"/>
+        <On Terms="Effect.GrappleImpactDummy.Start" Send="Create GrappleImpactHoldingSite"/>
+        <On Terms="Effect.GrappleImpactDummy.Start" Send="RefSet ::HostImpact GrappleImpactHoldingSite"/>
+        <On Terms="Effect.GrappleLaunchCasterImpact.Start" Send="Destroy"/>
+        <On Terms="Effect.GrappleCreatePlaceholderRemove.Start" Send="Destroy"/>
+        <On Terms="Signal.*.GrappleImpactModelCreatedB" Send="RefSet ::HostImpact ::actor.GrappleImpactActorB"/>
+    </CActorBeamSimple>
+    <CActorModel id="GrappleImpactModel" parent="GenericAttackImpactModel">
+        <Remove Terms="ActorCreation" Send="AnimBracketStart BSD Birth Stand Death ContentPlayOnce"/>
+        <On Terms="ActorCreation" Target="::Creator" Send="Signal GrappleImpactModelCreated"/>
+        <On Terms="ActorCreation" Send="TimerSet 1.500000 GrappleImpactTimer"/>
+        <On Terms="ActorCreation" Send="Create Herc_GrappleImpact"/>
+        <On Terms="ActorCreation" Send="Create Herc_GrappleRetract"/>
+        <On Terms="TimerExpired; TimerName GrappleImpactTimer" Send="Destroy"/>
+        <Model value="GrappleWeapon"/>
+    </CActorModel>
+    <CActorSplat id="GrappleCursorSplat" parent="TerranCursorSplat" abil="Grapple"/>
+    <CActorSound id="Herc_GrappleImpact" parent="SoundOneShot">
+        <Sound value="Herc_Grapple_Impact"/>
+    </CActorSound>
+    <CActorSound id="Herc_GrappleRetract" parent="SoundOneShot">
+        <Sound value="Herc_Grapple_Move"/>
+    </CActorSound>
+    <CActorModel id="GrappleStunEffect" parent="ModelAddition">
+        <Model value="GrappleStun"/>
+        <HostSiteOps Ops="SOpAttachOverhead"/>
+        <On Terms="Behavior.GrappleStun.On" Send="Create"/>
+        <On Terms="Behavior.GrappleStun.Off" Send="AnimBracketStop BSD"/>
+        <AutoScaleFactor value="1.000000"/>
+    </CActorModel>
+    <CActorModel id="HERCJumpPrecursor" parent="ModelAnimationStyleOneShot">
+        <On Terms="Effect.GrappleCreatePlaceholder.Start" Send="Create"/>
+        <HostSiteOps Ops="SOpShadow"/>
+    </CActorModel>
+
+    <!-- ================================================================== -->
+    <!-- Infantry upgrade integration                                       -->
+    <!-- ================================================================== -->
+
+    <CUpgrade id="TerranInfantryWeaponsLevel1">
+        <EffectArray Operation="Set" Reference="Weapon,HERCWeapon,Icon" Value="Assets\Textures\btn-upgrade-terran-infantryweaponslevel1.dds"/>
+        <EffectArray Reference="Weapon,HERCWeapon,Level" Value="1"/>
+        <EffectArray Reference="Effect,HERCWeaponDamage,Amount" Value="2.000000"/>
+        <AffectedUnitArray value="HERC"/>
+    </CUpgrade>
+    <CUpgrade id="TerranInfantryWeaponsLevel2">
+        <EffectArray Operation="Set" Reference="Weapon,HERCWeapon,Icon" Value="Assets\Textures\btn-upgrade-terran-infantryweaponslevel2.dds"/>
+        <EffectArray Reference="Weapon,HERCWeapon,Level" Value="1"/>
+        <EffectArray Reference="Effect,HERCWeaponDamage,Amount" Value="2.000000"/>
+        <AffectedUnitArray value="HERC"/>
+    </CUpgrade>
+    <CUpgrade id="TerranInfantryWeaponsLevel3">
+        <EffectArray Operation="Set" Reference="Weapon,HERCWeapon,Icon" Value="Assets\Textures\btn-upgrade-terran-infantryweaponslevel3.dds"/>
+        <EffectArray Reference="Weapon,HERCWeapon,Level" Value="1"/>
+        <EffectArray Reference="Effect,HERCWeaponDamage,Amount" Value="2.000000"/>
+        <AffectedUnitArray value="HERC"/>
+    </CUpgrade>
+    <CUpgrade id="TerranInfantryArmorsLevel1">
+        <EffectArray Operation="Set" Reference="Actor,HERC,LifeArmorIcon" Value="Assets\Textures\btn-upgrade-terran-infantryarmorlevel1.dds"/>
+        <EffectArray Reference="Unit,HERC,LifeArmor" Value="1"/>
+        <EffectArray Reference="Unit,HERC,LifeArmorLevel" Value="1"/>
+        <AffectedUnitArray value="HERC"/>
+    </CUpgrade>
+    <CUpgrade id="TerranInfantryArmorsLevel2">
+        <EffectArray Operation="Set" Reference="Actor,HERC,LifeArmorIcon" Value="Assets\Textures\btn-upgrade-terran-infantryarmorlevel2.dds"/>
+        <EffectArray Reference="Unit,HERC,LifeArmor" Value="1"/>
+        <EffectArray Reference="Unit,HERC,LifeArmorLevel" Value="1"/>
+        <AffectedUnitArray value="HERC"/>
+    </CUpgrade>
+    <CUpgrade id="TerranInfantryArmorsLevel3">
+        <EffectArray Operation="Set" Reference="Actor,HERC,LifeArmorIcon" Value="Assets\Textures\btn-upgrade-terran-infantryarmorlevel3.dds"/>
+        <EffectArray Reference="Unit,HERC,LifeArmor" value="1"/>
+        <EffectArray Reference="Unit,HERC,LifeArmorLevel" Value="1"/>
+        <AffectedUnitArray value="HERC"/>
+    </CUpgrade>
+
+    <!-- ================================================================== -->
+    <!-- Data collections                                                    -->
+    <!-- ================================================================== -->
+
+    <CDataCollectionUnit id="HERC">
+        <EditorCategories value="Race:Terran,ObjectType:Unit"/>
+        <DataRecord Entry="Button,HERC"/>
+        <DataRecord Entry="Unit,HERC"/>
+        <DataRecord Entry="Actor,HERC"/>
+        <DataRecord Entry="Model,HERC"/>
+        <DataRecord Entry="Model,HERCDeath"/>
+        <DataRecord Entry="Model,HercPortrait"/>
+        <DataRecord Entry="Sound,Herc_Grapple_Move"/>
+        <DataRecord Entry="Sound,Herc_Grapple_Land"/>
+        <DataRecord Entry="Sound,Herc_Grapple_Shoot"/>
+        <DataRecord Entry="Sound,Herc_Grapple_Impact"/>
+        <DataRecord Entry="Sound,Herc_AttackLaunch"/>
+        <DataRecord Entry="Weapon,HERCWeapon"/>
+        <DataRecord Entry="Effect,HERCWeaponDamage"/>
+        <DataRecord Entry="Actor,HERCAttack"/>
+        <DataRecord Entry="Actor,HERCAttackLaunch"/>
+        <DataRecord Entry="Ability,Grapple"/>
+        <DataRecord Entry="Actor,GrappleAttackRange"/>
+        <DataRecord Entry="Actor,GrappleAttack"/>
+        <DataRecord Entry="Actor,GrappleAttackMissile"/>
+        <DataRecord Entry="Actor,GrappleBeam"/>
+        <DataRecord Entry="Actor,GrappleImpactModel"/>
+        <DataRecord Entry="Actor,GrappleCursorSplat"/>
+        <DataRecord Entry="Mover,HERCJump"/>
+        <DataRecord Entry="Behavior,GrappleCreatePlaceholder"/>
+        <DataRecord Entry="Behavior,GrappleCasterInMotion"/>
+        <DataRecord Entry="Validator,HERCRooted"/>
+        <DataRecord Entry="Validator,GrappleMinTriggerDistance"/>
+        <DataRecord Entry="Validator,GrapplePlaceholderInRange"/>
+        <DataRecord Entry="Unit,HERCPlacement"/>
+        <DataRecord Entry="Actor,HERCPlacement"/>
+        <DataRecord Entry="Unit,GrappleWeapon"/>
+        <DataRecord Entry="Actor,GrappleStunEffect"/>
+        <DataRecord Entry="Actor,HERCJumpPrecursor"/>
+        <DataRecord Entry="Upgrade,TerranInfantryWeaponsLevel1"/>
+        <DataRecord Entry="Upgrade,TerranInfantryWeaponsLevel2"/>
+        <DataRecord Entry="Upgrade,TerranInfantryWeaponsLevel3"/>
+        <DataRecord Entry="Upgrade,TerranInfantryArmorsLevel1"/>
+        <DataRecord Entry="Upgrade,TerranInfantryArmorsLevel2"/>
+        <DataRecord Entry="Upgrade,TerranInfantryArmorsLevel3"/>
+    </CDataCollectionUnit>
+
+    <CDataCollectionUnit id="Grapple" parent="AbilityBase">
+        <EditorCategories value="DataGroup:Ability,DataFamily:Campaign,Race:Terran,ObjectType:Ability"/>
+        <Button value="Grapple"/>
+        <DataRecord Entry="Button,Grapple"/>
+        <DataRecord Entry="Abil,Grapple"/>
+        <DataRecord Entry="Effect,GrappleCreatePlaceholder"/>
+        <DataRecord Entry="Effect,GrappleCreatePlaceholderSwitch"/>
+        <DataRecord Entry="Effect,GrappleCreatePlaceholderSet"/>
+        <DataRecord Entry="Effect,GrappleCreatePlaceholderAB"/>
+        <DataRecord Entry="Effect,GrappleLM"/>
+        <DataRecord Entry="Effect,GrappleImpactSet"/>
+        <DataRecord Entry="Effect,GrappleImpactDummy"/>
+        <DataRecord Entry="Effect,GrappleLaunchCasterSwitch"/>
+        <DataRecord Entry="Effect,GrappleLaunchCaster"/>
+        <DataRecord Entry="Effect,GrappleLaunchCasterImpactSet"/>
+        <DataRecord Entry="Effect,GrappleCreatePlaceholderRemove"/>
+        <DataRecord Entry="Effect,GrappleCasterInMotionApplyBehavior"/>
+        <DataRecord Entry="Effect,GrappleCasterInMotionRemoveBehavior"/>
+        <DataRecord Entry="Behavior,GrappleCreatePlaceholder"/>
+        <DataRecord Entry="Behavior,GrappleCasterInMotion"/>
+        <DataRecord Entry="Validator,HERCRooted"/>
+        <DataRecord Entry="Validator,GrappleMinTriggerDistance"/>
+        <DataRecord Entry="Mover,HERCJump"/>
+    </CDataCollectionUnit>
+
+</Catalog>
